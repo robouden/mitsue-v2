@@ -28,6 +28,17 @@ get_header();
 <section>
   <div class="wrap">
 
+    <div style="margin-bottom:40px;">
+      <div class="body-en">
+        <h2>Mitsue-kun's story</h2>
+        <a href="<?php echo esc_url(get_template_directory_uri() . '/assets/images/mitsue-story-en.jpg'); ?>" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/mitsue-story-en.jpg'); ?>" alt="Mitsue-kun tells the project story: thin the forest, heat and power, local computing, replant, a living village (concept illustration)" width="2560" height="1440" loading="lazy" style="display:block;width:100%;height:auto;"></a>
+      </div>
+      <div class="body-jp jp">
+        <h2>みつえくんの物語</h2>
+        <a href="<?php echo esc_url(get_template_directory_uri() . '/assets/images/mitsue-story-ja.jpg'); ?>" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/mitsue-story-ja.jpg'); ?>" alt="みつえくんが伝える構想：間伐、熱と電気、地域の計算基盤、植え直し、元気な村へ（イメージイラスト）" width="2560" height="1440" loading="lazy" style="display:block;width:100%;height:auto;"></a>
+      </div>
+    </div>
+
     <div class="body-en" style="font-size:16px;line-height:1.75;">
       <p><strong>Mitsue-kun (みつえくん)</strong> is a character created by this project (not an official village mascot), released under a <strong>CC0 license</strong> so anyone can use him freely with no permission required. His partner is <strong>Tsuemi-chan</strong>, the official character of Mitsue Village — together the two work as a duo to help revitalize Mitsue Village, appearing in brochures, this website, and outreach materials as a warm, local embodiment of the project's guiding idea: <em>"The forest our ancestors planted — the power that sustains the village they built."</em></p>
 
