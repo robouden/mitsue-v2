@@ -19,8 +19,8 @@ $total_budget    = mitsue_get('funding_total_budget','¥245M');
       <div>
         <h2>A <em>five-layer stack</em> — protecting against early dependence on any single source.</h2>
         <div class="h2-jp jp">五層構造の資金調達 — 単一財源への早期依存を避ける</div>
-        <div class="h2-sub body-en">Each layer is unlocked by the deliverables of the prior phase. Figures are funding targets under the Baseline Rev 1 plan (May 2026) — sources we are pursuing or applying to, not funds secured or received; the remaining gap to the project's full budget is to be closed during Phases 2–3.</div>
-        <div class="h2-sub body-jp jp">各層は前フェーズの成果によって開放されます。数字はベースラインRev 1計画（2026年5月）時点の資金調達目標であり、現在申請・交渉中の資金源を示すもので、確保済み・受領済みの資金ではありません。事業全体の予算との差額はフェーズ2〜3で解消する計画です。</div>
+        <div class="h2-sub body-en">Each layer is unlocked by the deliverables of the prior phase. We are still in Phase 0, which is self-funded. The figures below are the planned funding stack for later phases — targets, not funds secured or received; the gap to the project's full budget is to be closed during Phases 2–3.</div>
+        <div class="h2-sub body-jp jp">各層は前フェーズの成果によって開放されます。現在はフェーズ0（自己資金）の段階です。以下の数字は後続フェーズに向けた資金調達の計画上の目標であり、確保済み・受領済みの資金ではありません。事業全体の予算との差額はフェーズ2〜3で解消する計画です。</div>
       </div>
     </div>
     <table class="funding">

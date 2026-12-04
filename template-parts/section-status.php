@@ -17,10 +17,8 @@ $progress = mitsue_rows('status_progress', [
   ['t'=>'Fuel-volume and financial sizing model for a clear-cut + kiri + CHP system (working estimates, shared with Komatsu)','t_jp'=>'皆伐・キリ・CHPシステムの燃料量・収支の試算モデルを作成（作業上の推計。コマツにも共有）'],
 ]);
 $next = mitsue_rows('status_next', [
-  ['t'=>'Meet a local forestry partner (Oct 2) on fuel supply','t_jp'=>'地域の林業パートナーとの面談（10月2日）：燃料供給について'],
-  ['t'=>'Discuss routing more thinning volume to biomass fuel with the Mayor','t_jp'=>'村長と間伐材をバイオマス燃料へ回す件を協議'],
-  ['t'=>'Follow up on the village hall reply about thinning operators','t_jp'=>'間伐事業者に関する村役場の回答へのフォローアップ'],
-  ['t'=>'Finalise a two-page bilingual charter for distribution'],
+  ['t'=>'Market research: wood fuel supply, CHP electricity and heat demand, and compute customers','t_jp'=>'市場調査：木質燃料の供給、CHPの電力・熱の需要、コンピュート利用者'],
+  ['t'=>'Meetings with biomass CHP makers on plant options and sizing','t_jp'=>'バイオマスCHPメーカーとの面談：設備の選択肢と規模について'],
 ]);
 ?>
 <section id="status" style="background:var(--paper);">
