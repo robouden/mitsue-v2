@@ -491,3 +491,15 @@ footer{padding:64px 0 48px;border-top:1px solid var(--rule);}
 .hero .h1-jp,.brand-title.jp .brand-title-main{font-weight:700;}
 .hero .hero-tagline,.brand-title-sub{font-style:normal;}
 .pillar .num,.prin .n{font-family:var(--serif-en);font-style:normal;font-weight:600;}
+
+/* ── Hero background photo (Mitsue forest & rice fields), faded for legibility ── */
+.hero{
+  background:
+    linear-gradient(90deg, rgba(245,241,234,0.96) 0%, rgba(245,241,234,0.88) 45%, rgba(245,241,234,0.45) 80%, rgba(245,241,234,0.25) 100%),
+    url("assets/images/hero-mitsue-forest.webp") center 40% / cover no-repeat;
+}
+@media (max-width: 800px){
+  .hero{background:
+    linear-gradient(rgba(245,241,234,0.88), rgba(245,241,234,0.88)),
+    url("assets/images/hero-mitsue-forest.webp") center / cover no-repeat;}
+}
