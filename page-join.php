@@ -41,7 +41,7 @@ $email = mitsue_get('join_email', mitsue_get('cta_email', 'info@mitsue.it'));
 <section class="hero" style="border-bottom:1px solid var(--rule);">
   <div class="wrap">
     <div class="mono" style="color:var(--ink-mute);margin-bottom:18px;"><?php echo esc_html( mitsue_get('join_eyebrow', 'Get involved') ); ?></div>
-    <h1 style="font-family:var(--serif-en);font-weight:500;line-height:1.15;margin:0 0 10px;">
+    <h1 style="font-family:var(--serif-en);font-weight:600;line-height:1.15;margin:0 0 10px;">
       <?php echo wp_kses_post( mitsue_get('join_headline_en', 'Rewild a mountain, power an AI data center, <em>and rebuild a village.</em>') ); ?>
     </h1>
     <div class="h2-jp jp" style="margin-bottom:20px;"><?php echo esc_html( mitsue_get('join_headline_jp', '山を再生し、AIデータセンターを動かし、村を再建する。') ); ?></div>

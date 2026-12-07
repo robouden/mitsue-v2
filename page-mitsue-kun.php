@@ -14,7 +14,7 @@ get_header();
 <section class="hero" style="border-bottom:1px solid var(--rule);">
   <div class="wrap">
     <div class="mono" style="color:var(--ink-mute);margin-bottom:18px;">御杖くん・みつえくん・Mitsue-kun</div>
-    <h1 style="font-family:var(--serif-en);font-weight:500;line-height:1.15;margin:0 0 10px;">
+    <h1 style="font-family:var(--serif-en);font-weight:600;line-height:1.15;margin:0 0 10px;">
       <span class="body-en">Who is Mitsue-kun?</span>
       <span class="body-jp jp">みつえくんとは？</span>
     </h1>

@@ -45,7 +45,7 @@ $pillars = mitsue_rows('pillars', [
     <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);">
       <div style="padding:36px 36px 0 0;border-right:1px solid var(--rule);">
         <div class="mono" style="color:var(--ink-mute);margin-bottom:14px;">§ 01.4 · Clean Energy Vehicle Charging</div>
-        <h4 style="font-family:var(--serif-en);font-weight:500;font-size:22px;margin:0 0 8px;">
+        <h4 style="font-family:var(--serif-en);font-weight:600;font-size:22px;margin:0 0 8px;">
           <span class="body-en">Distributed charging anchored to local generation</span>
           <span class="body-jp jp">地域発電と連動した分散型クリーンエネルギー自動車充電</span>
         </h4>
@@ -56,7 +56,7 @@ $pillars = mitsue_rows('pillars', [
       </div>
       <div style="padding:36px 0 0 36px;">
         <div class="mono" style="color:var(--ink-mute);margin-bottom:14px;">§ 01.5 · Open Knowledge</div>
-        <h4 style="font-family:var(--serif-en);font-weight:500;font-size:22px;margin:0 0 8px;">
+        <h4 style="font-family:var(--serif-en);font-weight:600;font-size:22px;margin:0 0 8px;">
           <span class="body-en">Documentation as a deliverable</span>
           <span class="body-jp jp">文書化を成果物として</span>
         </h4>
