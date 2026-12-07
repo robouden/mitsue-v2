@@ -19,7 +19,7 @@ get_header();
       <span class="body-jp jp">みつえくんとは？</span>
     </h1>
     <div style="display:flex;justify-content:center;margin:28px 0;">
-      <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Mitsue-kun_16-removebg-preview.png' ); ?>"
+      <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Mitsue-kun_16-removebg-preview.webp' ); ?>"
            alt="御杖くん（みつえくん / Mitsue-kun）— プロジェクトのマスコット" width="510" height="490" style="height:440px;width:auto;max-width:100%;">
     </div>
     <div class="mono" style="text-align:center;color:var(--ink-mute);margin:8px 0 14px;">
@@ -34,7 +34,7 @@ get_header();
       );
       foreach ( $friends as $f ) : ?>
         <figure style="margin:0;text-align:center;width:220px;">
-          <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/' . $f[0] . '.png' ); ?>"
+          <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/' . $f[0] . '.webp' ); ?>"
                alt="<?php echo esc_attr( $f[1] . '（' . $f[2] . '）' ); ?>" loading="lazy" style="height:220px;width:auto;max-width:100%;">
           <figcaption style="margin-top:8px;">
             <strong><?php echo esc_html( $f[1] ); ?></strong> <span class="jp"><?php echo esc_html( $f[2] ); ?></span><br>

@@ -54,21 +54,39 @@ remove_action( 'wp_head', 'rel_canonical' ); // avoid duplicate <link rel="canon
 add_filter( 'document_title_parts', function ( $parts ) {
 	if ( is_front_page() ) {
 		$parts = [ 'title' => '御杖村バイオマスエネルギー＆AIプロジェクト | 奈良県御杖村' ];
+	} else {
+		$parts['site'] = '御杖村バイオマス＆AIプロジェクト'; // searchable suffix instead of blogname "BIOMASS ENERGY & AI"
 	}
 	return $parts;
+} );
+
+/* ── SEO: site is Japanese by default (footer JS switches lang on toggle) ── */
+add_filter( 'language_attributes', function () {
+	return 'lang="ja"';
 } );
 
 add_action( 'wp_head', function () {
 	$is_home       = is_front_page();
 	$is_mitsue_kun = is_page( 'mitsue-kun' );
-	$desc    = $is_home
-		? '奈良県御杖村で進む地域主導のバイオマスエネルギー＆AIデータセンター構想。森林資源を活用し、再生可能エネルギーと地方創生を両立する25年計画。'
-		: ( $is_mitsue_kun
-			? 'みつえくん（Mitsue-kun）とは、御杖村バイオマスエネルギー＆AIプロジェクトのCC0マスコットキャラクター。デザインの意味と由来を紹介します。'
-			: wp_strip_all_tags( get_the_excerpt() ) );
+	$is_join       = is_page( 'join' );
+	if ( $is_home ) {
+		$desc = '奈良県御杖村で進む地域主導のバイオマスエネルギー＆AIデータセンター構想。森林資源を活用し、再生可能エネルギーと地方創生を両立する25年計画。';
+	} elseif ( $is_mitsue_kun ) {
+		$desc = 'みつえくん（Mitsue-kun）とは、御杖村バイオマスエネルギー＆AIプロジェクトのCC0マスコットキャラクター。デザインの意味と由来、なかまの べばくん・ひのこちゃん・たこくんを紹介します。';
+	} elseif ( $is_join ) {
+		$desc = '奈良県御杖村で森を再生し、バイオマスエネルギーとAIデータセンターで村を元気にする仲間を募集しています。林業・移住支援制度の活用もお手伝いします。';
+	} else {
+		$desc = wp_strip_all_tags( get_the_excerpt() );
+	}
 	$title   = $is_home ? '御杖村バイオマスエネルギー＆AIプロジェクト | 奈良県御杖村' : wp_get_document_title();
 	$url     = $is_home ? home_url( '/' ) : get_permalink();
-	$image   = MITSUE_URI . '/assets/images/mitsue04.jpg';
+	if ( $is_mitsue_kun ) {
+		$image = MITSUE_URI . '/assets/images/og-mitsue-kun.jpg';
+		$img_w = 1200; $img_h = 630; $img_alt = 'みつえくんと なかまたち（べばくん・ひのこちゃん・たこくん）';
+	} else {
+		$image = MITSUE_URI . '/assets/images/mitsue04.jpg';
+		$img_w = 0; $img_h = 0; $img_alt = '御杖村バイオマスエネルギー＆AIプロジェクト';
+	}
 
 	echo "\n" . '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
 	echo '<link rel="canonical" href="' . esc_url( $url ) . '">' . "\n";
@@ -77,8 +95,16 @@ add_action( 'wp_head', function () {
 	echo '<meta property="og:description" content="' . esc_attr( $desc ) . '">' . "\n";
 	echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
 	echo '<meta property="og:image" content="' . esc_url( $image ) . '">' . "\n";
+	if ( $img_w ) {
+		echo '<meta property="og:image:width" content="' . $img_w . '">' . "\n";
+		echo '<meta property="og:image:height" content="' . $img_h . '">' . "\n";
+	}
+	echo '<meta property="og:image:alt" content="' . esc_attr( $img_alt ) . '">' . "\n";
+	echo '<meta property="og:site_name" content="御杖村バイオマスエネルギー＆AIプロジェクト">' . "\n";
 	echo '<meta property="og:locale" content="ja_JP">' . "\n";
+	echo '<meta property="og:locale:alternate" content="en_US">' . "\n";
 	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+	echo '<meta name="twitter:image" content="' . esc_url( $image ) . '">' . "\n";
 
 	if ( $is_home ) {
 		echo '<meta name="keywords" content="Rob Oudendijk, ロブ・アウデンダイク, Henry Seiichi Takata, 高田誠一, Ray Ozzie, レイ・オジー, Takuo Dome, 堂目卓生, Elvin Zoet, エルヴィン・ズート, Yoshiko Zoet-Susuki, 鈴木佳子, Joi Ito, 伊藤穰一, 御杖村, Mitsue Village, バイオマスエネルギー, biomass energy, AI data center, 奈良県">' . "\n";
@@ -150,6 +176,16 @@ add_action( 'wp_head', function () {
 			],
 		];
 		echo '<script type="application/ld+json">' . wp_json_encode( $json_ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+
+		$site_ld = [
+			'@context'      => 'https://schema.org',
+			'@type'         => 'WebSite',
+			'name'          => '御杖村バイオマスエネルギー＆AIプロジェクト',
+			'alternateName' => [ 'Mitsue Village Biomass Energy & AI Project', 'mitsue.it' ],
+			'url'           => home_url( '/' ),
+			'inLanguage'    => [ 'ja', 'en' ],
+		];
+		echo '<script type="application/ld+json">' . wp_json_encode( $site_ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
 	}
 
 	if ( $is_mitsue_kun ) {
@@ -164,6 +200,11 @@ add_action( 'wp_head', function () {
 			'creator'       => [
 				'@type' => 'Organization',
 				'name'  => 'BIOMASS ENERGY & AI — Mitsue Village Project',
+			],
+			'knows'         => [
+				[ '@type' => 'Person', 'name' => 'Beba-kun', 'alternateName' => 'べばくん', 'description' => 'Beaver harvester who looks after the forest', 'image' => MITSUE_URI . '/assets/images/beba-kun.png' ],
+				[ '@type' => 'Person', 'name' => 'Hinoko-chan', 'alternateName' => 'ひのこちゃん', 'description' => 'Firebird of biomass combined heat and power', 'image' => MITSUE_URI . '/assets/images/hinoko-chan.png' ],
+				[ '@type' => 'Person', 'name' => 'Tako-kun', 'alternateName' => 'たこくん', 'description' => 'Octopus with eight brains, the AI data center', 'image' => MITSUE_URI . '/assets/images/tako-kun.png' ],
 			],
 		];
 		echo '<script type="application/ld+json">' . wp_json_encode( $json_ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
