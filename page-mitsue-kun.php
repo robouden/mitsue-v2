@@ -22,6 +22,28 @@ get_header();
       <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Mitsue-kun_16-removebg-preview.png' ); ?>"
            alt="御杖くん（みつえくん / Mitsue-kun）— プロジェクトのマスコット" width="510" height="490" style="height:440px;width:auto;max-width:100%;">
     </div>
+    <div class="mono" style="text-align:center;color:var(--ink-mute);margin:8px 0 14px;">
+      <span class="body-en">Mitsue-kun's friends</span><span class="body-jp jp">みつえくんのなかまたち</span>
+    </div>
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:36px;margin-bottom:28px;">
+      <?php
+      $friends = array(
+        array( 'beba-kun',    'Beba-kun',    'べばくん',     'The beaver harvester who looks after the forest', '森をまもる、ビーバーの伐採名人' ),
+        array( 'hinoko-chan', 'Hinoko-chan', 'ひのこちゃん', 'The firebird of biomass heat &amp; power (CHP)', 'バイオマス熱電併給（CHP）の火の鳥' ),
+        array( 'tako-kun',    'Tako-kun',    'たこくん',     'The octopus with 8 brains: the AI data center', '8つの脳をもつタコ：AIデータセンター' ),
+      );
+      foreach ( $friends as $f ) : ?>
+        <figure style="margin:0;text-align:center;width:220px;">
+          <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/' . $f[0] . '.png' ); ?>"
+               alt="<?php echo esc_attr( $f[1] . '（' . $f[2] . '）' ); ?>" loading="lazy" style="height:220px;width:auto;max-width:100%;">
+          <figcaption style="margin-top:8px;">
+            <strong><?php echo esc_html( $f[1] ); ?></strong> <span class="jp"><?php echo esc_html( $f[2] ); ?></span><br>
+            <span class="body-en" style="font-size:14px;color:var(--ink-mute);"><?php echo $f[3]; ?></span>
+            <span class="body-jp jp" style="font-size:14px;color:var(--ink-mute);"><?php echo $f[4]; ?></span>
+          </figcaption>
+        </figure>
+      <?php endforeach; ?>
+    </div>
   </div>
 </section>
 
