@@ -482,7 +482,10 @@ footer{padding:64px 0 48px;border-top:1px solid var(--rule);}
 @media(max-width:640px){#mitsue-lb-img{max-width:96vw;max-height:80vh;}}
 
 /* ── Business typography (2026-12): firmer weights for sans headings ─────── */
-.hero h1,.section-head h2,.cta h2{font-weight:600;letter-spacing:-0.02em;}
+.section-head h2,.cta h2{font-weight:600;letter-spacing:-0.02em;}
+.hero h1{font-weight:500;font-size:clamp(32px,4vw,56px);line-height:1.1;letter-spacing:-0.015em;}
+[data-lang="ja"] .hero h1{font-weight:500;font-size:clamp(20px,2.2vw,30px);}
+[data-lang="ja"] .hero .h1-jp{font-weight:500;font-size:clamp(24px,3vw,42px);line-height:1.4;}
 .pillar h3,.rationale-item h4,.tphase h5,.advisor h4,.prin h6,.status-meta h3,
 .brand .name .en,.hero-meta .v,.gval,.endorsement cite .cite-name{font-weight:600;}
 .hero .h1-jp,.brand-title.jp .brand-title-main{font-weight:700;}
