@@ -39,6 +39,8 @@
           <li><a href="<?php echo esc_url($plan_url); ?>">Implementation Plan</a></li>
           <li><a href="<?php echo esc_url($flowchart_url); ?>">Phase &amp; Funding Flowchart</a></li>
           <li><a href="<?php echo esc_url($stakeholder_url); ?>">Stakeholder Map</a></li>
+          <?php $net = get_template_directory_uri() . '/assets/network/forest-timber-network-'; ?>
+          <li><a class="body-en" href="<?php echo esc_url($net . 'en.html'); ?>" target="_blank" rel="noopener">Forest &amp; Timber Network</a><a class="body-jp" href="<?php echo esc_url($net . 'jp.html'); ?>" target="_blank" rel="noopener">森林・木材 関係ネットワーク</a></li>
           <li><a href="<?php echo esc_url($finance_url); ?>">Finance Workbook</a></li>
         </ul>
       </div>

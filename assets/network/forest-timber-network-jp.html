@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="ja"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta charset="UTF-8"><title>御杖村の森林・木材：ネットワーク図</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans CJK JP',Arial,sans-serif;color:#1a202c;background:#fff}
+header{padding:10px 18px;border-bottom:2px solid #1a365d;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;color:#1a365d;margin:0}.lg{font-size:13px;color:#4a5568;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid #1a365d;background:#fff;color:#1a365d;border-radius:5px;cursor:pointer}button.on{background:#1a365d;color:#fff}
+body{display:flex;flex-direction:column;height:100vh}#wrap{display:flex;flex:1;min-height:0}svg{flex:1;min-width:0;background:#fff}
+#tip{position:fixed;display:none;width:290px;max-height:80vh;overflow:auto;z-index:9;pointer-events:none;border:1px solid #a0aec0;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.18);padding:10px 13px;font-size:13px;background:#fff}
+#tip h3{margin:0 0 2px;color:#1a365d;font-size:16px}#tip small{color:#4a5568}#tip h4{margin:12px 0 4px;font-size:12px;color:#4a5568}
+#tip div.r{padding:2px 0}.tag{color:#1a365d;background:#e2e8f0;border-radius:3px;padding:0 5px;font-size:11px;margin-left:4px}
+text{font-size:12.5px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.dim{opacity:.12}
+</style></head><body><header><h1>御杖村の森林・木材：関係ネットワーク</h1>
+<div class="lg"><span><i class="dot" style="background:#2f6f4f"></i>確認済み</span><span><i class="dot" style="background:#777"></i>不明・未確認</span><span><i class="dot" style="background:#3a63c8"></i>将来・提案</span><span>実線＝確認済みの関係　点線＝未確認・提案　矢印＝流れる向き</span>
+<button id="b1" class="on">自由配置</button><button id="b2">段階順（左→右）</button><span>箱にマウスを載せると関係を表示／ドラッグで移動</span></div><div style="flex-basis:100%;font-size:13px;color:#4a5568">森林所有者から買い手、将来のCHP・AIデータセンターまで。緑＝確認済み、灰色の点線＝不明・未確認、青の点線＝将来。</div></header>
+<div id="wrap"><svg id="svg"></svg><div id="tip"></div></div>
+<script>
+var N=[{"id": "own1", "t": "k", "n": "民間の森林所有者", "d": "90%超（約7,051ha）", "c": 0}, {"id": "own2", "t": "u", "n": "共有地（財産区・入会）？", "d": "記録なし", "c": 0}, {"id": "own3", "t": "u", "n": "村有林？", "d": "回答なし", "c": 0}, {"id": "yamauchi", "t": "u", "n": "山内氏（SANSEI）", "d": "15ha・桐の植栽希望", "c": 0}, {"id": "forest", "t": "k", "n": "御杖村の森林 約7,051ha", "d": "杉・ヒノキ人工林", "c": 1}, {"id": "vh", "t": "u", "n": "役場 産業建設課", "d": "伐採届・村費間伐", "c": 1}, {"id": "coopcrew", "t": "k", "n": "森林組合の現場班", "d": "2名・平均約33歳", "c": 2}, {"id": "yamaguchi", "t": "k", "n": "山口氏（自伐型）", "d": "随時のみ・燃料供給せず", "c": 2}, {"id": "tokuda", "t": "k", "n": "徳田林産", "d": "社員7名＋臨時15名 直送・役割未定", "c": 2}, {"id": "iino", "t": "u", "n": "飯野美創（飯野瑛司）", "d": "土屋原（未確認）", "c": 2}, {"id": "kimura", "t": "k", "n": "木村氏（自伐型）", "d": "元地域おこし協力隊・個人事業主", "c": 2}, {"id": "muro", "t": "k", "n": "山本氏（室生村森林組合・宇陀）", "d": "課長／組合出荷か個人か未確認", "c": 2}, {"id": "otherindep", "t": "u", "n": "他の個人林業者10以上", "d": "（未確認）", "c": 2}, {"id": "corps", "t": "u", "n": "協力隊 自伐型林業", "d": "採用ゼロ・重機貸与", "c": 2}, {"id": "machine", "t": "f", "n": "提案：共有ハーベスタ", "d": "所有者は未定", "c": 2}, {"id": "mill", "t": "k", "n": "牛峠工場", "d": "組合のチップ・乾燥", "c": 3}, {"id": "leftover", "t": "k", "n": "林内に残置", "d": "搬出は年120〜300m3", "c": 3}, {"id": "misugi", "t": "k", "n": "美杉の原木市場", "d": "西垣林業 三重事業所 隔週火曜", "c": 3}, {"id": "sakurai", "t": "u", "n": "桜井の原木市場・製材所", "d": "西垣林業・桜井木材協同組合 毎週木曜（徳田林産が出荷との情報）", "c": 3}, {"id": "marutapia", "t": "u", "n": "マルタピア原木市場（伊賀）", "d": "西垣林業 三重事業所 隔週火曜（徳田林産との関係は未確認）", "c": 3}, {"id": "yamamoto", "t": "u", "n": "山本製材所", "d": "稼働状況不明", "c": 3}, {"id": "niwa", "t": "u", "n": "丹羽製材", "d": "CHP燃料には不適合", "c": 3}, {"id": "gate", "t": "f", "n": "提案：オープンゲート", "d": "燃料土場・C/D材受入", "c": 3}, {"id": "gA", "t": "k", "n": "A材 製材用 約22%", "d": "", "c": 4}, {"id": "gB", "t": "k", "n": "B材 合板用 約54%", "d": "行き先未定", "c": 4}, {"id": "gCD", "t": "k", "n": "C/D材 燃料用 約24%", "d": "", "c": 4}, {"id": "sawmkt", "t": "u", "n": "製材・合板・パルプ", "d": "買い手：不明", "c": 5}, {"id": "onsen", "t": "u", "n": "姫石の湯（温泉）", "d": "組合の木材を受入", "c": 5}, {"id": "othersup", "t": "u", "n": "温泉への他の供給元？", "d": "", "c": 5}, {"id": "sojitz", "t": "u", "n": "双日建材 Sojitz BM", "d": "有田川の燃料を一本化", "c": 5}, {"id": "narafee", "t": "u", "n": "奈良の組合ルート？", "d": "手数料？（未確認）", "c": 5}, {"id": "yoshino", "t": "u", "n": "吉野発電所 6.5MW", "d": "遠い", "c": 5}, {"id": "chp", "t": "f", "n": "将来のCHP", "d": "未建設", "c": 6}, {"id": "dc", "t": "f", "n": "AIデータセンター", "d": "試験約18kW（CHPの約2%）", "c": 6}, {"id": "grid", "t": "f", "n": "系統へ売電（FIP）", "d": "", "c": 6}, {"id": "dry", "t": "f", "n": "CHPの熱でチップ乾燥", "d": "", "c": 6}, {"id": "compute", "t": "f", "n": "計算資源の収入", "d": "", "c": 6}],E=[{"s": "own1", "t": "forest", "u": false, "l": ""}, {"s": "own2", "t": "forest", "u": true, "l": ""}, {"s": "own3", "t": "forest", "u": true, "l": ""}, {"s": "yamauchi", "t": "forest", "u": true, "l": ""}, {"s": "forest", "t": "vh", "u": false, "l": ""}, {"s": "vh", "t": "coopcrew", "u": false, "l": "村費の間伐"}, {"s": "vh", "t": "tokuda", "u": true, "l": ""}, {"s": "vh", "t": "machine", "u": true, "l": ""}, {"s": "forest", "t": "coopcrew", "u": false, "l": ""}, {"s": "forest", "t": "yamaguchi", "u": false, "l": ""}, {"s": "forest", "t": "tokuda", "u": true, "l": ""}, {"s": "forest", "t": "iino", "u": true, "l": ""}, {"s": "forest", "t": "otherindep", "u": true, "l": ""}, {"s": "forest", "t": "corps", "u": true, "l": ""}, {"s": "corps", "t": "yamaguchi", "u": true, "l": ""}, {"s": "machine", "t": "coopcrew", "u": true, "l": ""}, {"s": "coopcrew", "t": "mill", "u": false, "l": "年120〜300m3"}, {"s": "coopcrew", "t": "leftover", "u": false, "l": ""}, {"s": "coopcrew", "t": "niwa", "u": true, "l": ""}, {"s": "yamaguchi", "t": "misugi", "u": false, "l": ""}, {"s": "otherindep", "t": "misugi", "u": true, "l": ""}, {"s": "tokuda", "t": "sakurai", "u": true, "l": ""}, {"s": "tokuda", "t": "marutapia", "u": true, "l": ""}, {"s": "forest", "t": "yamamoto", "u": true, "l": ""}, {"s": "otherindep", "t": "gate", "u": true, "l": ""}, {"s": "iino", "t": "gate", "u": true, "l": ""}, {"s": "tokuda", "t": "gate", "u": true, "l": ""}, {"s": "gate", "t": "mill", "u": true, "l": ""}, {"s": "mill", "t": "gA", "u": false, "l": ""}, {"s": "mill", "t": "gB", "u": false, "l": ""}, {"s": "mill", "t": "gCD", "u": false, "l": ""}, {"s": "gA", "t": "sawmkt", "u": true, "l": ""}, {"s": "gB", "t": "sawmkt", "u": true, "l": ""}, {"s": "gA", "t": "onsen", "u": true, "l": ""}, {"s": "gB", "t": "onsen", "u": true, "l": ""}, {"s": "othersup", "t": "onsen", "u": true, "l": ""}, {"s": "coopcrew", "t": "narafee", "u": true, "l": ""}, {"s": "sojitz", "t": "narafee", "u": true, "l": "同じ方式？"}, {"s": "gCD", "t": "narafee", "u": true, "l": ""}, {"s": "narafee", "t": "yoshino", "u": true, "l": "長距離輸送"}, {"s": "gCD", "t": "chp", "u": true, "l": ""}, {"s": "gB", "t": "chp", "u": true, "l": ""}, {"s": "chp", "t": "dc", "u": true, "l": "優先"}, {"s": "chp", "t": "grid", "u": true, "l": "残り"}, {"s": "chp", "t": "dry", "u": true, "l": "熱"}, {"s": "dc", "t": "compute", "u": true, "l": ""}, {"s": "forest", "t": "kimura", "u": false, "l": ""}, {"s": "kimura", "t": "misugi", "u": true, "l": "出荷（との情報）"}, {"s": "muro", "t": "misugi", "u": true, "l": "出荷（との情報）"}],COL={k:'#2f6f4f',u:'#777',f:'#3a63c8'},byId={},W,H,mode=0;
+N.forEach(function(n,i){byId[n.id]=n;n.deg=0;n.vx=n.vy=0});
+E.forEach(function(e){e.a=byId[e.s];e.b=byId[e.t];e.a.deg++;e.b.deg++});
+var svg=document.getElementById('svg'),NS='http://www.w3.org/2000/svg';
+function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+function size(){var r=svg.getBoundingClientRect();W=r.width;H=r.height;svg.setAttribute('viewBox','0 0 '+W+' '+H)}
+size();
+var defs=mk('defs',{});var mm=mk('marker',{id:'mg',markerWidth:8,markerHeight:8,refX:7,refY:4,orient:'auto',markerUnits:'userSpaceOnUse'},defs);mk('path',{d:'M0,0L8,4L0,8z',fill:'#7a8ba3'},mm);
+var gB=mk('g',{style:'opacity:0;transition:opacity .4s'}),gE=mk('g',{}),gN=mk('g',{}),gL=mk('g',{});
+function R(n){return 7+Math.sqrt(n.deg)*4.2}
+E.forEach(function(e){e.el=mk('line',{stroke:'#8fa3bd','stroke-width':2.2,'stroke-dasharray':e.u?'6 4':'0','marker-end':'url(#mg)'},gE)});
+N.forEach(function(n,i){var a=i/N.length*6.283;n.x=W/2+Math.cos(a)*W*.3;n.y=H/2+Math.sin(a)*H*.3;
+n.g=mk('g',{style:'cursor:pointer'},gN);n.ci=mk('circle',{r:R(n),fill:COL[n.t],stroke:'#fff','stroke-width':2.5},n.g);
+n.tx=mk('text',{'text-anchor':'middle'},gL);n.tx.textContent=n.n;
+n.g.addEventListener('mousedown',function(ev){drag=n;moved=false;ev.preventDefault();ev.stopPropagation()});
+n.g.addEventListener('mouseenter',function(ev){if(!drag){pick(n);place(ev)}});n.g.addEventListener('mouseleave',function(){if(!drag)pick(null)})});
+function step(al){if(mode){var gr={};N.forEach(function(n){(gr[n.c]=gr[n.c]||[]).push(n)});for(var c in gr){var g=gr[c].sort(function(p,q){return p.y-q.y});g.forEach(function(n,i){n.ty=(92+H-38)/2+(H-130)*.36*(g.length==1?0:i/(g.length-1)*2-1)})}}for(var i=0;i<N.length;i++){var a=N[i];for(var j=i+1;j<N.length;j++){var b=N[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),f=(mode?9000:16000)/d2;
+if(d<70){f+=(70-d)*.4}var lw=(a.n.length+b.n.length)*(a.n.charCodeAt(0)>255?6.5:3.6)+14,ax=Math.abs(a.x-b.x),ay=Math.abs(a.y-b.y);if(ay<(R(a)+R(b)+22)&&ax<lw){var px=(lw-ax)*.35,sg=a.x>=b.x?1:-1;a.vx+=sg*px;b.vx-=sg*px;a.vy+=(a.y>=b.y?1:-1)*3;b.vy-=(a.y>=b.y?1:-1)*3}dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f}}
+E.forEach(function(e){var dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,d=Math.sqrt(dx*dx+dy*dy)+.01,f=(d-(mode?110:130))*.02;dx/=d;dy/=d;e.a.vx+=dx*f;e.a.vy+=dy*f;e.b.vx-=dx*f;e.b.vy-=dy*f});
+N.forEach(function(n){if(mode){var tx=4+(W-8)/7*(n.c+.5);n.vx+=(tx-n.x)*.22;n.vy+=(n.ty-n.y)*.12}else{n.vx+=(W/2-n.x)*.003;n.vy+=(H/2-n.y)*.003}
+if(n===drag)return;n.x+=n.vx*al;n.y+=n.vy*al;n.vx*=.6;n.vy*=.6;n.x=Math.max(60,Math.min(W-60,n.x));n.y=Math.max(mode?78:30,Math.min(H-30,n.y))})}
+function draw(){E.forEach(function(e){var dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,d=Math.sqrt(dx*dx+dy*dy)||1,ra=R(e.a),rb=R(e.b)+3;
+e.el.setAttribute('x1',e.a.x+dx/d*ra);e.el.setAttribute('y1',e.a.y+dy/d*ra);e.el.setAttribute('x2',e.b.x-dx/d*rb);e.el.setAttribute('y2',e.b.y-dy/d*rb)});
+N.forEach(function(n){n.g.setAttribute('transform','translate('+n.x+','+n.y+')');n.tx.setAttribute('x',n.x);n.tx.setAttribute('y',n.y-R(n)-6)})}
+var HEADS=["1. 所有者", "2. 森林と制度", "3. 林業の担い手", "4. 加工と市場", "5. 等級", "6. 買い手と燃料の調整ルート", "7. CHPと計算資源（将来）"];
+function bands(){gB.innerHTML='';var sp=(W-8)/7,bw=sp-8;HEADS.forEach(function(h,i){var cx=4+sp*(i+.5),hue=[140,200,35,270,330,175,225][i];
+mk('rect',{x:cx-bw/2,y:4,width:bw,height:H-8,rx:10,fill:'hsl('+hue+',55%,95%)',stroke:'hsl('+hue+',40%,80%)'},gB);
+mk('rect',{x:cx-bw/2,y:4,width:bw,height:46,rx:10,fill:'hsl('+hue+',45%,86%)'},gB);
+var tw=function(x){var w=0;for(var q=0;q<x.length;q++)w+=x.charCodeAt(q)>255?13:9;return w},words=h.indexOf(' ')>0?h.split(' '):[h],lines=[],cur='';
+words.forEach(function(w){if(tw(cur+' '+w)>bw-14&&cur){lines.push(cur);cur=w}else cur=cur?cur+' '+w:w});lines.push(cur);
+var t=mk('text',{x:cx,'text-anchor':'middle',style:'font-size:13px;font-weight:700;stroke:none;fill:hsl('+hue+',50%,25%)'},gB);
+lines.forEach(function(l,k){var ts=mk('tspan',{x:cx,y:(lines.length>1?22:31)+k*16},t);ts.textContent=l})})}
+var drag=null,moved=false,sel=null,run=0;
+function layout(){for(var t=0;t<700;t++)step(t<500?1:.5);draw()}
+function loop(){if(run>0){step(.6);draw();run--;requestAnimationFrame(loop)}}
+function kick(n){run=n||150;requestAnimationFrame(loop)}
+function place(ev){var t=document.getElementById('tip'),x=ev.clientX+16,y=ev.clientY+16,w=t.offsetWidth,h=t.offsetHeight;if(x+w>innerWidth-8)x=ev.clientX-w-16;if(y+h>innerHeight-8)y=Math.max(8,innerHeight-h-8);t.style.left=x+'px';t.style.top=y+'px'}
+window.addEventListener('mousemove',function(ev){if(!drag){if(sel)place(ev);return}pick(null);moved=true;var r=svg.getBoundingClientRect();drag.x=ev.clientX-r.left;drag.y=ev.clientY-r.top;if(run<5)kick(60);draw()});
+window.addEventListener('mouseup',function(){drag=null});
+
+function pick(n){sel=n;var side=document.getElementById('tip');
+if(!n){N.forEach(function(x){x.g.classList.remove('dim');x.tx.classList.remove('dim')});E.forEach(function(e){e.el.classList.remove('dim');e.el.setAttribute('stroke','#8fa3bd');e.el.setAttribute('stroke-width',2.2)});side.style.display='none';return}
+var near={};near[n.id]=1;var I='',O='';
+E.forEach(function(e){if(e.b===n){near[e.a.id]=1;I+='<div class="r">'+e.a.n+(e.u?' <span class="tag">未確認・提案</span>':'')+(e.l?' <span class="tag">'+e.l+'</span>':'')+'</div>'}
+if(e.a===n){near[e.b.id]=1;O+='<div class="r">'+e.b.n+(e.u?' <span class="tag">未確認・提案</span>':'')+(e.l?' <span class="tag">'+e.l+'</span>':'')+'</div>'}});
+N.forEach(function(x){var d=!near[x.id];x.g.classList.toggle('dim',d);x.tx.classList.toggle('dim',d)});
+E.forEach(function(e){var h=e.a===n||e.b===n;e.el.classList.toggle('dim',!h);e.el.setAttribute('stroke',h?(e.a===n?'#2f855a':'#d69e2e'):'#8fa3bd');e.el.setAttribute('stroke-width',h?3.4:2.2)});
+side.style.display='block';side.innerHTML='<h3>'+n.n+'</h3><small>'+n.d+'</small><h4 style="color:#b7791f">← 受け取る・頼る（黄色の線）</h4>'+(I||'<div class="r">（なし）</div>')+'<h4 style="color:#2f855a">→ 渡す・頼られる（緑の線）</h4>'+(O||'<div class="r">（なし）</div>')}
+function setMode(m){mode=m;bands();gB.style.opacity=m?1:0;document.getElementById('b1').classList.toggle('on',!m);document.getElementById('b2').classList.toggle('on',!!m);layout();kick(80)}
+document.getElementById('b1').onclick=function(){setMode(0)};document.getElementById('b2').onclick=function(){setMode(1)};
+layout();
+</script></body></html>
