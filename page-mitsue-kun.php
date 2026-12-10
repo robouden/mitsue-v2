@@ -28,9 +28,9 @@ get_header();
     <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:36px;margin-bottom:28px;">
       <?php
       $friends = array(
-        array( 'beba-kun',    'Beba-kun',    'べばくん',     'The beaver harvester who looks after the forest', '森をまもる、ビーバーの伐採名人' ),
-        array( 'hinoko-chan', 'Hinoko-chan', 'ひのこちゃん', 'The firebird of biomass heat &amp; power (CHP)', 'バイオマス熱電併給（CHP）の火の鳥' ),
-        array( 'tako-kun',    'Tako-kun',    'たこくん',     'The octopus with 8 brains: the AI data center', '8つの脳をもつタコ：AIデータセンター' ),
+        array( 'beba-kun',    'Beba-kun',    'べばくん',     'The beaver harvester who looks after the forest', '森をまもる、<wbr>ビーバーの伐採名人' ),
+        array( 'hinoko-chan', 'Hinoko-chan', 'ひのこちゃん', 'The firebird of biomass heat &amp; power (CHP)', 'バイオマス熱電併給（CHP）<wbr>の火の鳥' ),
+        array( 'tako-kun',    'Tako-kun',    'たこくん',     'The octopus with 8 brains: the AI data center', '8つの脳をもつタコ：<wbr>AIデータセンター' ),
       );
       foreach ( $friends as $f ) : ?>
         <figure style="margin:0;text-align:center;width:220px;">
@@ -39,7 +39,7 @@ get_header();
           <figcaption style="margin-top:8px;">
             <strong><?php echo esc_html( $f[1] ); ?></strong> <span class="jp"><?php echo esc_html( $f[2] ); ?></span><br>
             <span class="body-en" style="font-size:14px;color:var(--ink-mute);"><?php echo $f[3]; ?></span>
-            <span class="body-jp jp" style="font-size:14px;color:var(--ink-mute);text-wrap:balance;word-break:auto-phrase;line-break:strict;"><?php echo $f[4]; ?></span>
+            <span class="body-jp jp" style="font-size:14px;color:var(--ink-mute);word-break:keep-all;line-break:strict;"><?php echo $f[4]; ?></span>
           </figcaption>
         </figure>
       <?php endforeach; ?>
