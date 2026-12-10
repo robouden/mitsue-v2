@@ -39,7 +39,7 @@ get_header();
           <figcaption style="margin-top:8px;">
             <strong><?php echo esc_html( $f[1] ); ?></strong> <span class="jp"><?php echo esc_html( $f[2] ); ?></span><br>
             <span class="body-en" style="font-size:14px;color:var(--ink-mute);"><?php echo $f[3]; ?></span>
-            <span class="body-jp jp" style="font-size:14px;color:var(--ink-mute);"><?php echo $f[4]; ?></span>
+            <span class="body-jp jp" style="font-size:14px;color:var(--ink-mute);text-wrap:balance;word-break:auto-phrase;line-break:strict;"><?php echo $f[4]; ?></span>
           </figcaption>
         </figure>
       <?php endforeach; ?>
