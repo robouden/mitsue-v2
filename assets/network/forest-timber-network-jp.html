@@ -22,7 +22,7 @@ var svg=document.getElementById('svg'),NS='http://www.w3.org/2000/svg';
 function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
 function size(){var r=svg.getBoundingClientRect();W=r.width;H=r.height;svg.setAttribute('viewBox','0 0 '+W+' '+H)}
 size();
-var defs=mk('defs',{});var mm=mk('marker',{id:'mg',markerWidth:8,markerHeight:8,refX:7,refY:4,orient:'auto',markerUnits:'userSpaceOnUse'},defs);mk('path',{d:'M0,0L8,4L0,8z',fill:'#7a8ba3'},mm);
+var defs=mk('defs',{});var mm=mk('marker',{id:'mg',markerWidth:13,markerHeight:13,refX:12,refY:6.5,orient:'auto',markerUnits:'userSpaceOnUse'},defs);mk('path',{d:'M0,0L13,6.5L0,13z',fill:'#7a8ba3'},mm);
 var gB=mk('g',{style:'opacity:0;transition:opacity .4s'}),gE=mk('g',{}),gN=mk('g',{}),gL=mk('g',{});
 function R(n){return 7+Math.sqrt(n.deg)*4.2}
 E.forEach(function(e){e.el=mk('line',{stroke:'#8fa3bd','stroke-width':2.2,'stroke-dasharray':e.u?'6 4':'0','marker-end':'url(#mg)'},gE)});
@@ -36,7 +36,7 @@ if(d<70){f+=(70-d)*.4}var lw=(a.n.length+b.n.length)*(a.n.charCodeAt(0)>255?6.5:
 E.forEach(function(e){var dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,d=Math.sqrt(dx*dx+dy*dy)+.01,f=(d-(mode?110:130))*.02;dx/=d;dy/=d;e.a.vx+=dx*f;e.a.vy+=dy*f;e.b.vx-=dx*f;e.b.vy-=dy*f});
 N.forEach(function(n){if(mode){var tx=4+(W-8)/7*(n.c+.5);n.vx+=(tx-n.x)*.22;n.vy+=(n.ty-n.y)*.12}else{n.vx+=(W/2-n.x)*.003;n.vy+=(H/2-n.y)*.003}
 if(n===drag)return;n.x+=n.vx*al;n.y+=n.vy*al;n.vx*=.6;n.vy*=.6;n.x=Math.max(60,Math.min(W-60,n.x));n.y=Math.max(mode?78:30,Math.min(H-30,n.y))})}
-function draw(){E.forEach(function(e){var dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,d=Math.sqrt(dx*dx+dy*dy)||1,ra=R(e.a),rb=R(e.b)+3;
+function draw(){E.forEach(function(e){var dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,d=Math.sqrt(dx*dx+dy*dy)||1,ra=R(e.a),rb=R(e.b)+4;
 e.el.setAttribute('x1',e.a.x+dx/d*ra);e.el.setAttribute('y1',e.a.y+dy/d*ra);e.el.setAttribute('x2',e.b.x-dx/d*rb);e.el.setAttribute('y2',e.b.y-dy/d*rb)});
 N.forEach(function(n){n.g.setAttribute('transform','translate('+n.x+','+n.y+')');n.tx.setAttribute('x',n.x);n.tx.setAttribute('y',n.y-R(n)-6)})}
 var HEADS=["1. 所有者", "2. 森林と制度", "3. 林業の担い手", "4. 加工と市場", "5. 等級", "6. 買い手と燃料の調整ルート", "7. CHPと計算資源（将来）"];
